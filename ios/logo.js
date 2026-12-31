@@ -1,0 +1,3 @@
+// Writes the website logo into the app. Run from the ios folder: node logo.js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),svg=fs.readFileSync('../website/plugins/abflicks-home/inc/logo.php','utf8').match(/:\s'(<svg.*?<\/svg>)'/s)[1];
+for(const s of [1,2,3]){const p=await b.newPage({viewport:{width:200,height:60},deviceScaleFactor:s});await p.setContent('<style>body{margin:0}svg{display:block;height:34px;fill:#fff}</style>'+svg);await (await p.$('svg')).screenshot({path:`App/Assets.xcassets/Logo.imageset/logo@${s}x.png`,omitBackground:true})}await b.close()})()

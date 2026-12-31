@@ -1,0 +1,46 @@
+# A complete test copy of the website on your own computer.
+# Start it with ./rebuild.sh, not directly: that script also installs and fills the site.
+name: abflicks-rebuild
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?run rebuild.sh}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+  web:
+    image: wordpress:7.2-php8.4-apache
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:${PORT:-8095}:80"]
+    environment: &wp
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'DISABLE_WP_CRON', true );
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    volumes: [site:/var/www/html]
+  cli:
+    image: wordpress:cli-php8.4
+    profiles: [tools]
+    user: "33:33"
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      <<: *wp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli
+    volumes:
+      - site:/var/www/html
+      - ..:/repo:ro
+volumes:
+  db:
+  site:

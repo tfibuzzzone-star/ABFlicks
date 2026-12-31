@@ -1,0 +1,6 @@
+// Pictures of the new homepage: node tests/browser/next.js [scale]
+const {chromium}=require('playwright'),fs=require('fs');const U='http://127.0.0.1:8090/?abflicks_home=preview&key='+fs.readFileSync('.local/key','utf8').trim();
+(async()=>{const b=await chromium.launch();const run=async(n,w,h,m)=>{const c=await b.newContext({viewport:{width:w,height:h},isMobile:m,hasTouch:m,deviceScaleFactor:+process.argv[2]||1}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(U,{waitUntil:'load'});await p.waitForTimeout(5000);
+const r=await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,imgs:document.images.length,bad:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src.slice(8,50)),rows:[...document.querySelectorAll('.s h2,.dir h2')].map(x=>x.textContent)}));
+await p.screenshot({path:`.local/shots/nx-${n}.png`});await p.addStyleTag({content:'.nav{display:none!important}#hero{height:'+await p.evaluate(()=>document.querySelector('#hero').offsetHeight)+'px!important}'});await p.screenshot({path:`.local/shots/nx-${n}-full.png`,fullPage:true});console.log(n,JSON.stringify(r),er);await c.close()};
+await Promise.all([run('ph',393,738,true),run('sm',320,568,true),run('tab',820,1100,true),run('pc',1280,800,false)]);await b.close()})().catch(e=>{console.log(e);process.exit(1)});

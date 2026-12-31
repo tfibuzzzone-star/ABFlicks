@@ -1,0 +1,11 @@
+ABFlicks.xcodeproj/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+App/Info.plist
+App/ABFlicks.entitlements
+Widget/Info.plist
+Widget/ABFlicksWidget.entitlements
+out/
+dd/
