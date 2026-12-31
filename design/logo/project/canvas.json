@@ -1,0 +1,270 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T15:40:00Z"
+ },
+ "title": "ABFlicks logo: 10 designs",
+ "launch": {
+  "view": "canvas",
+  "page": "four"
+ },
+ "pages": [
+  {
+   "id": "four",
+   "name": "Storybook magic"
+  },
+  {
+   "id": "three",
+   "name": "White, no background"
+  },
+  {
+   "id": "two",
+   "name": "Round 2: two colours"
+  },
+  {
+   "id": "one",
+   "name": "Round 1"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "1. Play A",
+   "page": "one"
+  },
+  "Cut.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "2. The Cut",
+   "page": "one"
+  },
+  "Facet.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "3. Golden Facet",
+   "page": "one"
+  },
+  "OneLine.dc.html": {
+   "x": 1280,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "4. One Line",
+   "page": "one"
+  },
+  "Eclipse.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "5. Eclipse",
+   "page": "one"
+  },
+  "Premiere.dc.html": {
+   "x": 1280,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "6. Premiere",
+   "page": "one"
+  },
+  "Couture.dc.html": {
+   "x": 0,
+   "y": 2760,
+   "w": 1200,
+   "h": 800,
+   "title": "7. Couture",
+   "page": "one"
+  },
+  "TitleCard.dc.html": {
+   "x": 1280,
+   "y": 2760,
+   "w": 1200,
+   "h": 800,
+   "title": "8. Title Card",
+   "page": "one"
+  },
+  "FirstLetter.dc.html": {
+   "x": 0,
+   "y": 3680,
+   "w": 1200,
+   "h": 800,
+   "title": "9. First Letter",
+   "page": "one"
+  },
+  "Scope.dc.html": {
+   "x": 1280,
+   "y": 3680,
+   "w": 1200,
+   "h": 800,
+   "title": "10. Scope",
+   "page": "one"
+  },
+  "Storybook.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "11. Storybook",
+   "page": "two"
+  },
+  "Moonrise.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "12. Moonrise",
+   "page": "two"
+  },
+  "Matinee.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "13. Matinee",
+   "page": "two"
+  },
+  "Carnival.dc.html": {
+   "x": 1280,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "14. Carnival",
+   "page": "two"
+  },
+  "Encore.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "15. Encore",
+   "page": "two"
+  },
+  "Director.dc.html": {
+   "x": 1280,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "16. Director",
+   "page": "two"
+  },
+  "StorybookAB.dc.html": {
+   "x": 0,
+   "y": 2760,
+   "w": 1200,
+   "h": 800,
+   "title": "Storybook, split as AB + Flicks",
+   "page": "two"
+  },
+  "StorybookWhite.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "17. Storybook White",
+   "page": "three"
+  },
+  "MoonriseWhite.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 800,
+   "title": "18. Moonrise White",
+   "page": "three"
+  },
+  "MatineeWhite.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "19. Matinee White",
+   "page": "three"
+  },
+  "CarnivalWhite.dc.html": {
+   "x": 1280,
+   "y": 920,
+   "w": 1200,
+   "h": 800,
+   "title": "20. Carnival White",
+   "page": "three"
+  },
+  "EncoreWhite.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "21. Encore White",
+   "page": "three"
+  },
+  "DirectorWhite.dc.html": {
+   "x": 1280,
+   "y": 1840,
+   "w": 1200,
+   "h": 800,
+   "title": "22. Director White",
+   "page": "three"
+  },
+  "Fable.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1200,
+   "h": 940,
+   "title": "23. Fable",
+   "page": "four"
+  },
+  "Lantern.dc.html": {
+   "x": 1280,
+   "y": 0,
+   "w": 1200,
+   "h": 940,
+   "title": "24. Lantern",
+   "page": "four"
+  },
+  "Wonder.dc.html": {
+   "x": 2560,
+   "y": 0,
+   "w": 1200,
+   "h": 940,
+   "title": "25. Wonder",
+   "page": "four"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Cut.dc.html",
+  "Facet.dc.html",
+  "OneLine.dc.html",
+  "Eclipse.dc.html",
+  "Premiere.dc.html",
+  "Couture.dc.html",
+  "TitleCard.dc.html",
+  "FirstLetter.dc.html",
+  "Scope.dc.html",
+  "Storybook.dc.html",
+  "Moonrise.dc.html",
+  "Matinee.dc.html",
+  "Carnival.dc.html",
+  "Encore.dc.html",
+  "Director.dc.html",
+  "StorybookAB.dc.html",
+  "StorybookWhite.dc.html",
+  "MoonriseWhite.dc.html",
+  "MatineeWhite.dc.html",
+  "CarnivalWhite.dc.html",
+  "EncoreWhite.dc.html",
+  "DirectorWhite.dc.html",
+  "Fable.dc.html",
+  "Lantern.dc.html",
+  "Wonder.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
