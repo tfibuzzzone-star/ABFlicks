@@ -1,0 +1,48 @@
+.tbz-hub,.tbz-detail { --ink:#f9f9f9; --mut:#b6b7c2; --gold:#f0d78a; color:var(--ink); font: 400 14px/1.45 Inter,system-ui,sans-serif; }
+.tbz-hub { max-width:1280px; margin:0 auto; padding:24px clamp(16px,3vw,36px) 64px; }
+.tbz-hub *,.tbz-detail * { box-sizing:border-box; }
+.tbz-hub h1 { margin:16px 0 8px; font-size:clamp(28px,7vw,44px); line-height:1.07; }
+.tbz-hub :is(a,button,select,summary),.tbz-detail a { color:inherit; }
+.tbz-hub :is(button,select,summary),.tbz-detail .tbz-hub-nav a {
+  min-height:44px; border:1px solid #ffffff26; border-radius:999px; padding:0 13px; cursor:pointer;
+  font:650 13px/1.18 Inter,system-ui,sans-serif; background:#ffffff0a; color:var(--ink);
+}
+.tbz-hub :is(a,button,select,summary):focus-visible,.tbz-detail a:focus-visible { outline:2px solid var(--gold);outline-offset:3px; }
+.tbz-muted,.tbz-hub-status { color:var(--mut); }
+.tbz-hub-nav,.tbz-genre-index,.tbz-hub-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.tbz-hub-nav a,.tbz-genres div a,.tbz-genre-index a { padding:8px 10px; border-radius:999px; text-decoration:none; background:#ffffff0a; }
+.tbz-genres summary { display:list-item; padding:13px; }
+.tbz-genres { position:relative; }
+.tbz-genres div { padding:8px; display:flex; flex-wrap:wrap; gap:6px; background:#171923; border-radius:14px; min-width:min(320px,75vw); }
+.tbz-genres[open] div { position:absolute; inset:auto 0 auto auto; z-index:4; }
+.tbz-hub-tabs { max-width:580px; display:flex; gap:4px; padding:4px; border-radius:999px; background:#ffffff0a; }
+.tbz-hub-tabs button { flex:1 1 auto; padding:0 5px; white-space:nowrap; border:0; }
+.tbz-hub-tabs button[aria-pressed="true"] { color:#111217; background:var(--ink); }
+.tbz-hub-platforms { display:flex; gap:8px; overflow:auto; padding:8px 3px; scrollbar-width:thin; }
+.tbz-hub-platforms button { flex:none; white-space:nowrap; min-height:36px; }
+.tbz-hub :is(.tbz-hub-platforms,.tbz-hub-tools) button[aria-pressed="true"] { color:var(--gold); background:#f0d78a24; border-color:#f0d78a69; }
+.tbz-hub-select-wrap { position:relative; }
+.tbz-hub-select-wrap::after { position:absolute; inset:17px 14px auto auto; content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); pointer-events:none; }
+.tbz-hub select { appearance:none; padding-right:32px; }
+.tbz-hub select option { background:#1a1d29; color:var(--ink); }
+.tbz-hub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; margin:16px 0 24px; padding:0; list-style:none; }
+@media(min-width:600px){.tbz-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(min-width:840px){.tbz-hub-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(min-width:1100px){.tbz-hub-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}
+.tbz-hub-card-link { display:grid; gap:4px; min-width:0; border-radius:14px; text-decoration:none; }
+.tbz-hub-art { position:relative; overflow:hidden; aspect-ratio:2/3; border-radius:14px; background:#171a24; }
+.tbz-hub-art img { width:100%;height:100%;object-fit:cover;display:block; }
+.tbz-hub-title { font:700 14px/1.35 Inter,system-ui,sans-serif; margin:3px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tbz-hub-meta { min-height:16px; display:flex; gap:4px; align-items:center; color:var(--mut); font-size:11px; white-space:nowrap; }
+.tbz-hub-provider { display:inline-flex; align-items:center; gap:4px; }
+.tbz-hub-icon { display:inline-grid; min-width:14px; height:14px; padding:0 2px; place-items:center; background:#ffffff19; border-radius:4px; font:800 8px/1 Inter,system-ui,sans-serif; }
+.tbz-hub-mark,.tbz-hub-score { position:absolute; border-radius:999px; background:#141418bd; color:#fff; padding:4px 7px; font:650 11px/1.15 Inter,system-ui,sans-serif; backdrop-filter:blur(6px); }
+.tbz-hub-mark { inset:8px auto auto 8px; }
+.tbz-hub-score { inset:auto 8px 8px auto; }
+.tbz-hub [hidden] { display:none !important; }
+.tbz-detail { margin-block:32px; }
+.tbz-detail section { margin-block:24px; }
+.tbz-detail :is(ul,dl) { margin-block:8px; }
+.tbz-detail dt { font-weight:650; }
+.tbz-detail dd { margin:0 0 8px; }
+.tbz-detail iframe { display:block; border:0; width:min(100%,720px); height:auto; aspect-ratio:16/9; border-radius:14px; }

@@ -1,0 +1,22 @@
+{
+  "grand_1920s_palace": {
+    "name": "1920s Grand Palace",
+    "description": "Velvet curtains, gilt columns and a full house of empty seats."
+  },
+  "retro_drive_in": {
+    "name": "Starlight Drive-In",
+    "description": "A roadside screen under a clear night sky."
+  },
+  "haunted_mansion": {
+    "name": "Haunted Manor",
+    "description": "Candlelight, tall windows and a moon that is slightly too bright."
+  },
+  "space_station_deck": {
+    "name": "Orbital Deck",
+    "description": "An observation deck above a slow blue planet."
+  },
+  "void_screen": {
+    "name": "Void Giant Screen",
+    "description": "The largest screen here, and nothing else."
+  }
+}
