@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:1500},deviceScaleFactor:2});await p.goto('file://'+__dirname+'/board.html');await p.screenshot({path:__dirname+'/board.png',fullPage:true});await b.close()})()
