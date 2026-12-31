@@ -1,0 +1,12 @@
+=== Tfibuzzzone ===
+
+Contributors: WordPress Agent
+Requires at least: 7.0
+Tested up to: 7.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+== Description ==
+
+Tfibuzzzone is a premium global entertainment news publication centered on Telugu cinema, with coverage of Bollywood, Hollywood and international entertainment.

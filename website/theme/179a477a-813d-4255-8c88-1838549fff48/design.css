@@ -1,0 +1,9 @@
+:is(.wp-site-blocks,.is-root-container) a{text-underline-offset:.22em}:is(.wp-site-blocks,.is-root-container) a:focus-visible{outline:2px solid var(--wp--preset--color--accent);outline-offset:5px}:is(.wp-site-blocks,.is-root-container) .wp-block-button>.wp-block-button__link{transition:color .18s ease,background-color .18s ease}:is(.wp-site-blocks,.is-root-container) a:hover{text-decoration-thickness:2px}:is(.wp-site-blocks,.is-root-container) .cinema-showcase h1{letter-spacing:-0.035em}:is(.wp-site-blocks,.is-root-container) .cinema-showcase .wp-block-cover{box-shadow:0 20px 70px #00000030}
+/* DSL contrast caption colors */
+.caption-text-ink>figcaption{color:var(--wp--preset--color--ink)}
+.caption-text-paper>figcaption{color:var(--wp--preset--color--paper)}
+.caption-text-accent>figcaption{color:var(--wp--preset--color--accent)}
+.caption-text-surface>figcaption{color:var(--wp--preset--color--surface)}
+.caption-text-muted>figcaption{color:var(--wp--preset--color--muted)}
+.caption-text-on-accent>figcaption{color:var(--wp--preset--color--on-accent)}
+.caption-text-transparent>figcaption{color:var(--wp--preset--color--transparent)}

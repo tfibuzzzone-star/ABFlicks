@@ -1,0 +1,16 @@
+.tfbz-newsroom-quick-facts {
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  margin-block: 1rem;
+  padding: .75rem 1rem .75rem 2.1rem;
+}
+.tfbz-newsroom-quick-facts li + li { margin-top: .35rem; }
+.tfbz-connection-badge {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  margin-inline-start: .35rem;
+  padding: .1rem .35rem;
+}
+.tfbz-connection-badge.is-ok { background: #e7f4e4; color: #145523; }
+.tfbz-connection-badge.is-error { background: #fce4e4; color: #8c1717; }
