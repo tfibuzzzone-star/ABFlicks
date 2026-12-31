@@ -1,0 +1,60 @@
+{
+    "pages": [
+        {
+            "slug": "home",
+            "title": "Home",
+            "front": true,
+            "menu_order": 0,
+            "parent": null
+        },
+        {
+            "slug": "telugu",
+            "title": "Telugu",
+            "front": false,
+            "menu_order": 1,
+            "parent": null
+        },
+        {
+            "slug": "bollywood",
+            "title": "Bollywood",
+            "front": false,
+            "menu_order": 2,
+            "parent": null
+        },
+        {
+            "slug": "hollywood",
+            "title": "Hollywood",
+            "front": false,
+            "menu_order": 3,
+            "parent": null
+        },
+        {
+            "slug": "box-office",
+            "title": "Box Office",
+            "front": false,
+            "menu_order": 4,
+            "parent": null
+        },
+        {
+            "slug": "ott",
+            "title": "OTT",
+            "front": false,
+            "menu_order": 5,
+            "parent": null
+        },
+        {
+            "slug": "reviews",
+            "title": "Reviews",
+            "front": false,
+            "menu_order": 6,
+            "parent": null
+        },
+        {
+            "slug": "analysis",
+            "title": "Analysis",
+            "front": false,
+            "menu_order": 7,
+            "parent": null
+        }
+    ]
+}

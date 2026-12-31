@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "guidelines": {
+        "site": "# Tfibuzzzone — Telugu Cinema. Global Spotlight.\n\nTfibuzzzone is a premium global entertainment news publication centered on Telugu cinema, with coverage of Bollywood, Hollywood and international entertainment.\n\n**Goals**: Share entertainment news; Build a global readership; Grow global traffic and ad revenue\n\n**Primary audience**: Telugu cinema followers worldwide and readers seeking Bollywood, Hollywood, streaming, reviews and box-office context",
+        "copy": "- Write all site copy in English.\n- Write for this audience: Telugu cinema followers worldwide and readers seeking Bollywood, Hollywood, streaming, reviews and box-office context.\n- Site identity: site name \"Tfibuzzzone\". Masthead, hero, contact and footer copy must agree on it.\n- Match the voice of the \"The Global Cinema Edit\" design concept the site was built around.",
+        "images": "- All imagery follows this grade: Obsidian blacks, restrained champagne highlights, selective electric crimson and ivory light. Directional illumination, subtle analog grain and sculptural framing create a premium cinematic mood without glossy stock-photo styling.",
+        "additional": "Design concept: **The Global Cinema Edit** — An obsidian editorial stage pairs monumental headlines with restrained gold detailing and precise crimson signals. Widescreen imagery and asymmetric story columns give Telugu cinema an international publication setting.\n\nThe AI site builder committed to this design system; keep new sections and pages consistent with it:\n\n- **Palette**: ink #F5F5F0 · paper #08090D · accent #D4AF37 · surface #14161D · muted #B5B5BD · on-accent #000000\n- **Type**: Oswald headings; Inter body\n- **Motion**: none — the site is completely static; use NO motion classes."
+    }
+}
