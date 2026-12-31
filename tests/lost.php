@@ -1,0 +1,3 @@
+<?php $_SERVER['HTTP_HOST']='127.0.0.1:8090';require dirname(__DIR__).'/.local/wp/wp-load.php';require_once WP_PLUGIN_DIR.'/abflicks-home/inc/film.php';$c=[];$ex=0;
+foreach(['f1','f9','o1','o2'] as $f)foreach(json_decode(file_get_contents(__DIR__."/data/catalog/$f.json"),true) as $m){$x=abflicks_film_dom($m['content']['rendered']);if(abflicks_film_story($x))continue;foreach($x->query('//p') as $p){$t=abflicks_film_text($p);if(strlen($t)<45)continue;$k=preg_replace('/\W+/',' ',substr($t,0,16));$c[$k]=($c[$k]??0)+1;$e[$k]=$m['slug'].': '.mb_substr($t,0,210);}}
+arsort($c);foreach($c as $k=>$n)echo "$n | {$e[$k]}\n";

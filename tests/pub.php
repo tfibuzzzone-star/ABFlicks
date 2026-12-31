@@ -1,0 +1,1 @@
+<?php $_SERVER['HTTP_HOST']='127.0.0.1:8090';require $argv[1].'/wp-load.php';if($argv[2]=='front'){$i=wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>'OLD HOMEPAGE']);update_option('show_on_front','page');update_option('page_on_front',$i);}else update_option($argv[2],$argv[3]);

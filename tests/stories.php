@@ -1,0 +1,5 @@
+<?php $_SERVER['HTTP_HOST']='127.0.0.1:8090';require dirname(__DIR__).'/.local/wp/wp-load.php';require_once WP_PLUGIN_DIR.'/abflicks-home/inc/film.php';
+$n=$none=0;$seen=[];foreach(['f1','f9','o1','o2'] as $f)foreach(json_decode(file_get_contents(__DIR__."/data/catalog/$f.json"),true) as $m){$n++;$s=abflicks_film_story(abflicks_film_dom($m['content']['rendered']));if(!$s)$none++;foreach($s as $i=>$t){$k=substr($t,0,24);$seen[$k]=($seen[$k]??0)+1;if($i>0||preg_match('/verif|source|rating|vot|check|pending|TFIBuzz|http|record|listed/i',$t))echo "[$i] {$m['slug']}: ",mb_substr($t,0,170),"\n";}
+ $l=abflicks_film_lines(abflicks_film_dom($m['content']['rendered']));if(strpos($m['content']['rendered'],'<strong>Crew'))$cr[]=json_encode($l,JSON_UNESCAPED_UNICODE);$o=$m['meta']['tfbz_ott_status']??'';if($o)$ott[$o]=1;}
+echo "$n films, $none without a story\n";arsort($seen);print_r(array_slice(array_filter($seen,fn($c)=>$c>1),0,15));print_r(array_slice(array_keys($ott??[]),0,25));
+print_r(array_merge(array_slice($cr,0,3),array_slice($cr,-3)));

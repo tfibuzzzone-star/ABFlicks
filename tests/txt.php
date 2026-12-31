@@ -1,0 +1,1 @@
+<?php $h=file_get_contents($argv[1]);$h=substr($h,strpos($h,'<main>'));$h=preg_replace("#<(script|style|svg|footer|dialog|nav).*?</\\1>#s","",$h);echo mb_substr(preg_replace("/(\s*\|\s*)+/","|",html_entity_decode(preg_replace(["/<[^>]+>/","/\s+/"],["|"," "],$h))),0,(int)($argv[2]??1500)),"\n\n";

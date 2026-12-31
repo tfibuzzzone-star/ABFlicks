@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),U='http://127.0.0.1:8090/';
+const c0=await b.newContext();await c0.addCookies([{name:'wordpress_test_cookie',value:'WP%20Cookie%20check',url:'http://127.0.0.1:8090'}]);await c0.request.post('http://127.0.0.1:8090/wp-login.php',{form:{log:'boss',pwd:process.env.ABF_LOCAL_PASS||'',testcookie:'1'},maxRedirects:0});
+const run=async(n,o)=>{const c=await b.newContext({...o,storageState:undefined}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));
+ p.setDefaultTimeout(8000);
+ await p.goto(U,{waitUntil:'domcontentloaded'});await p.waitForTimeout(7000);
+ const r=await p.evaluate(()=>{const I=[...document.images];return{over:document.documentElement.scrollWidth-innerWidth,imgs:I.length,ok:I.filter(i=>i.naturalWidth).length,fail:I.filter(i=>!i.naturalWidth).map(i=>(i.closest('.film')?.dataset.t||'')+' '+new URL(i.src).host)}});
+ await p.screenshot({path:`.local/shots/pub-${n}.png`});
+ await p.evaluate(()=>document.querySelector('#next').click());await p.waitForTimeout(900);r.slide=await p.evaluate(()=>[...document.querySelectorAll('#dots button')].findIndex(x=>x.getAttribute('aria-current')=='true'));
+ await p.evaluate(()=>document.querySelectorAll('.save')[1].click());await p.evaluate(()=>document.querySelector('.openlist').click());r.list=await p.locator('#saved').innerText();await p.evaluate(()=>document.querySelector('#dlist').close());
+ await p.reload({waitUntil:'domcontentloaded'});r.kept=await p.evaluate(()=>document.querySelectorAll('.save')[1].getAttribute('aria-pressed'));
+ await p.evaluate(()=>document.querySelector('.opensearch').click());await p.fill('#q','maze');r.search=(await p.locator('#hits').innerText()).replace(/\n/g,'|');await p.evaluate(()=>document.querySelector('#dsearch').close());
+ await p.waitForTimeout(3000);await p.addStyleTag({content:'.nav,header{position:absolute!important}'});await p.screenshot({path:`.local/shots/pub-${n}-full.png`,fullPage:true});
+ console.log(n,JSON.stringify(r),'errors',er);await c.close()};
+await Promise.all([run('phone',{viewport:{width:393,height:738},isMobile:true,hasTouch:true}),run('small',{viewport:{width:360,height:600},isMobile:true}),run('desk',{viewport:{width:1280,height:800}})]);await b.close()})().catch(e=>{console.log(e);process.exit(1)});

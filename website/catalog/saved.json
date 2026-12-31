@@ -1,0 +1,65 @@
+{
+ "site": "https://abflicks.com",
+ "saved_at_utc": "2026-12-31T04:01:20Z",
+ "counts": {
+  "movies": {
+   "saved": 2380,
+   "site_total": 2380
+  },
+  "people": {
+   "saved": 1542,
+   "site_total": 1542
+  },
+  "critic-reviews": {
+   "saved": 168,
+   "site_total": 168
+  },
+  "boxoffice-reports": {
+   "saved": 16,
+   "site_total": 16
+  },
+  "posts": {
+   "saved": 261,
+   "site_total": 261
+  },
+  "pages": {
+   "saved": 42,
+   "site_total": 42
+  },
+  "film_languages": {
+   "saved": 6,
+   "site_total": 6
+  },
+  "film_genres": {
+   "saved": 18,
+   "site_total": 18
+  },
+  "film_years": {
+   "saved": 21,
+   "site_total": 21
+  },
+  "film_actors": {
+   "saved": 1058,
+   "site_total": 1058
+  },
+  "film_directors": {
+   "saved": 463,
+   "site_total": 463
+  },
+  "categories": {
+   "saved": 9,
+   "site_total": 9
+  },
+  "tags": {
+   "saved": 108,
+   "site_total": 108
+  },
+  "streaming": {
+   "saved": 948
+  },
+  "pictures": {
+   "saved": 3674,
+   "site_total": 3680
+  }
+ }
+}
