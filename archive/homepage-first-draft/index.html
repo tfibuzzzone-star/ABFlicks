@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ABFlicks homepage draft</title>
+<meta name="claude:search" content="Draft redesign of the ABFlicks homepage, a Telugu cinema site. Swipe through featured films, read the day's news, see release countdowns, streaming and cinema rows and critic scores, search titles and save films to a list. Dark, poster-led streaming-style layout for phone and desktop. Also: movie site mockup, website prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@800&family=Figtree:wght@400;500;600;700;800&family=Michroma&family=Rye&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--up:#17171b;--ink:#f6f4f1;--mute:#aaa6a1;--red:#ff4258;--g:max(20px,calc((100vw - 1240px)/2));--tint:101,69,45;--deep:#291c12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--bg);overscroll-behavior-y:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:14px var(--g)}
+main{--h:clamp(430px,calc(100svh - 156px),760px);background:linear-gradient(var(--deep) var(--h),var(--bg) calc(var(--h) + 1100px))}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}.logo b{color:var(--red);font-weight:800}header .logo{text-shadow:0 1px 10px rgba(0,0,0,.55)}header .logo b{color:#ff5a6d}
+header nav{display:none;gap:28px;font-weight:600;font-size:15px}
+header .find{display:none}
+
+#hero{position:relative;height:var(--h);overflow:hidden;isolation:isolate}
+.art{position:absolute;inset:0;opacity:0;z-index:-1;will-change:opacity}
+.art img{height:80%;object-position:50% 20%;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,11,13,.86),rgba(11,11,13,.6) 9%,transparent 24%,transparent 45%,color-mix(in srgb,var(--deep) 60%,transparent) 70%,var(--deep) 97%)}
+.wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(rgb(var(--tint)),var(--deep) 90%)}
+#track{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#track::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--g) 52px}
+.tt{line-height:1.02;text-wrap:balance;filter:drop-shadow(0 3px 14px rgba(0,0,0,.65))}
+.tt span{display:block;background:var(--f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .06em}
+.tt small{display:block;font:600 14px/1.2 Figtree,sans-serif;color:#fff;margin-top:4px}
+.slide>p{margin:10px 0 18px;color:#ddd8d2;font-weight:500}
+.acts{display:flex;gap:10px;align-items:center}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border-radius:99px;background:#fff;color:#111;font-weight:700}
+.go svg{width:16px;height:16px;fill:currentColor}
+.ic{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.17)}
+.ic,.go,.card,.nav button,.nav a{transition:transform .16s}.ic:active,.go:active,.card:active{transform:scale(.96)}
+.save .y{display:none}.save[aria-pressed=true] .y{display:block}.save[aria-pressed=true] .n{display:none}
+#dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center}
+#dots button{padding:18px 4px}#dots i{display:block;width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.4);transition:width .3s}
+#dots [aria-current=true] i{width:24px;background:#fff}
+.arr{display:none}
+
+section.s{padding-top:44px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--g);margin-bottom:14px}
+h2{font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.hd a{color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap;padding:10px 0;margin:-10px 0}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px var(--g);scroll-padding-left:var(--g);scroll-snap-type:x proximity;scrollbar-width:none}
+.row>*{scroll-snap-align:start;flex:none}
+.card{width:clamp(132px,36vw,186px)}
+.pic{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--up);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.card b,.big b{display:block;font-weight:600;font-size:15px;line-height:1.25;margin-top:10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.score{display:flex;align-items:baseline;gap:4px;font-weight:800;font-size:28px;line-height:1;margin-top:12px;letter-spacing:-.02em}.score em{font:500 14px Figtree,sans-serif;color:var(--mute);letter-spacing:0}
+
+
+#news{padding-top:20px}
+.news{display:grid;gap:22px;padding:0 var(--g)}
+.lead .p{display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
+.lead h3{font-size:25px;line-height:1.15;letter-spacing:-.02em;margin-top:14px;text-wrap:balance}
+time{color:var(--mute);font-size:14px}
+.list a{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.list a:last-child{padding-bottom:0}.list .p{aspect-ratio:16/10;border-radius:10px;overflow:hidden}.list h3{font-size:16px;line-height:1.28;font-weight:600}
+
+.big{position:relative;width:min(80vw,400px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--up)}
+.big::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.big .cd{position:absolute;inset:auto 0 0;padding:90px 20px 20px;background:linear-gradient(transparent,rgba(8,8,10,.94) 62%);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.big b{font-size:20px;margin:0}.big small{color:#d5d0ca;font-size:15px}
+.days{text-align:right;font-weight:800;font-size:46px;line-height:.85;letter-spacing:-.04em;white-space:nowrap}.days em{display:block;font:600 14px/1 Figtree,sans-serif;letter-spacing:0;margin-top:8px;color:#d5d0ca}
+
+.focus{position:relative;margin-top:36px;overflow:hidden;background:linear-gradient(var(--bg),#33203a 38%,#33203a 62%,var(--bg))}
+.focus .in{position:relative;display:flex;align-items:center;min-height:330px;padding:0 var(--g)}
+.focus img{position:absolute;right:0;top:0;width:66%;height:100%;object-position:50% 12%;-webkit-mask:linear-gradient(90deg,transparent,#000 48%),linear-gradient(transparent,#000 22%,#000 66%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 48%),linear-gradient(transparent,#000 22%,#000 66%,transparent);mask-composite:intersect}
+.focus .t{position:relative;width:54%}.focus h2{font-size:32px;letter-spacing:-.03em}.focus p{margin:8px 0 18px;color:#e9dfeb;font-size:15px;line-height:1.4}.focus .go{min-height:46px;padding:0 20px}
+.crit{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;width:min(82vw,350px);padding:12px;border-radius:22px;background:var(--up);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.crit .score{font-size:54px;letter-spacing:-.045em;margin:0}.crit .score em{font-size:16px}
+.crit i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin:12px 0;overflow:hidden}.crit i::after{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:var(--red)}
+.crit b{display:block;font-size:17px;font-weight:600;line-height:1.2}.crit small{color:var(--mute);font-size:14px}
+.stars a{width:104px;text-align:center}.stars .f{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#34272b;font-weight:700;font-size:28px;color:#f1c9cf}
+.stars b{display:block;font-size:15px;font-weight:600;line-height:1.2;margin-top:10px}.stars small{color:var(--mute);font-size:14px}
+.years{display:flex;flex-wrap:wrap;gap:9px;padding:0 var(--g)}.years a{padding:10px 17px;border-radius:99px;background:var(--up);font-weight:600}
+footer{margin-top:60px;padding:40px var(--g) 20px;background:#131316;display:grid;gap:22px}
+footer p{color:var(--mute)}footer div{display:flex;flex-wrap:wrap;gap:4px 22px}footer div a{padding:9px 0;color:#d5d0ca}
+
+.nav{position:fixed;z-index:30;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(400px,calc(100vw - 28px));display:flex;gap:10px}
+.pill,.round{border-radius:99px;background:rgba(40,38,42,.5);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.13)}
+.pill{flex:1;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
+.pill>*{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;font-size:13px;font-weight:600;line-height:1.2;border-radius:99px;color:#f1eeea;text-align:center;transition:background .25s}
+.round{width:64px;height:64px;flex:none;display:grid;place-items:center;align-self:center}.round svg{width:25px;height:25px}
+.nav [aria-current]{background:rgba(255,255,255,.2);color:#fff}
+
+dialog{width:100%;max-width:680px;height:100dvh;max-height:none;margin:0 auto;border:0;background:#131316;color:var(--ink);padding:18px 20px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:18px}.top h2{flex:1}
+.top input{flex:1;height:50px;border:0;border-radius:99px;padding:0 20px;background:#26262b;font-size:17px}
+.hit{display:grid;grid-template-columns:54px 1fr 50px;gap:14px;align-items:center;padding:8px 0}.hit .pic{border-radius:8px}.hit b{display:block;font-weight:600}.hit small{color:var(--mute);font-size:14px}
+.none{color:var(--mute);padding:20px 0}
+
+@media(hover:hover){.card:hover .pic img,.big:hover img,.lead:hover img{transform:scale(1.04)}.pic img,.big img,.lead img{transition:transform .4s}.hd a:hover,header nav a:hover{color:#fff}.ic:hover{background:rgba(255,255,255,.28)}}
+@media(min-width:860px){
+body{padding-bottom:0}.nav{display:none}html{scroll-padding-top:80px}main{--h:min(88vh,820px)}header{position:fixed;padding-block:20px;transition:transform .3s,background .3s}header.on{background:rgba(11,11,13,.92)}header.off:not(:focus-within){transform:translateY(-100%)}header nav{display:flex;flex:1}header .find{display:flex;align-items:center;gap:9px;font-weight:600;min-height:44px}
+.art img{position:absolute;right:0;top:0;width:66%;height:100%;object-position:50% 18%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.art::after{background:linear-gradient(rgba(11,11,13,.45),transparent 20%,transparent 55%,var(--deep) 99%)}
+.slide{align-items:flex-start;text-align:left;padding-bottom:110px}.slide .tt{max-width:620px}.tt small{font-size:17px}.slide>p{font-size:18px}
+#dots{justify-content:flex-start;left:calc(var(--g) - 4px);bottom:44px}
+.arr{display:grid;position:absolute;bottom:52px;right:var(--g)}#prev{right:calc(var(--g) + 62px)}
+h2{font-size:28px}section.s{padding-top:60px}.news{grid-template-columns:1.35fr 1fr;gap:44px}.lead h3{font-size:34px}.list a:first-child{border:0;padding-top:0}.list a{grid-template-columns:136px 1fr}
+.row{gap:20px}.big{width:min(31vw,398px)}
+.focus{margin-top:60px}.focus .in{min-height:480px}.focus img{right:var(--g);width:46%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent),linear-gradient(transparent,#000 20%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent),linear-gradient(transparent,#000 20%,#000 70%,transparent)}.focus .t{width:44%}.focus h2{font-size:52px}.focus p{font-size:17px}.crit{width:390px;grid-template-columns:132px 1fr}
+.stars a,.stars .f{width:122px}.stars .f{height:122px}
+dialog{height:min(760px,86vh);margin:auto;border-radius:24px;padding:26px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header id="top"><a class="logo" href="#top" aria-label="ABFlicks home">AB<b>Flicks</b></a>
+<nav aria-label="Main"><a href="#news">News</a><a href="#dates">Dates</a><a href="#ott">Streaming</a><a href="#cinemas">Cinemas</a><a href="#critics">Ratings</a><button class="openlist" style="font-weight:600;padding:0">My List</button></nav>
+<button class="find opensearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</button></header>
+<main>
+<div id="hero" role="region" aria-roledescription="carousel" aria-label="Featured films"><div class="wash"></div><div id="arts"></div><div id="track" tabindex="0" aria-label="Featured films, use left and right arrow keys"></div><div id="dots"></div>
+<button class="ic arr" id="prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="ic arr" id="next" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<section class="s" id="news"><div class="hd"><h2>Latest in Telugu cinema</h2><a href="https://abflicks.com/blog/">All stories</a></div><div class="news" id="newsbox"></div></section>
+<section class="s" id="dates"><div class="hd"><h2>Counting down</h2><a href="https://abflicks.com/coming-soon/">All dates</a></div><div class="row" id="r-up"></div></section>
+<section class="s" id="ott"><div class="hd"><h2>New on streaming</h2><a href="https://abflicks.com/streaming-now/">See all</a></div><div class="row" id="r-ott"></div></section>
+<section class="s" id="cinemas"><div class="hd"><h2>In cinemas, Hyderabad</h2><a href="https://in.bookmyshow.com/explore/movies-hyderabad">Showtimes</a></div><div class="row" id="r-cin"></div></section>
+<div class="focus"><div class="in"><img src="img/rajamouli.webp" alt="S. S. Rajamouli" loading="lazy"><div class="t"><h2>S. S. Rajamouli</h2><p>From Baahubali and RRR to Varanasi in 2027.</p><a class="go" href="https://abflicks.com/film-director/s-s-rajamouli/">See all 8 films</a></div></div></div>
+<section class="s" id="critics"><div class="hd"><h2>What critics say</h2><a href="https://abflicks.com/reviews/">All ratings</a></div><div class="row" id="r-crit"></div></section>
+<section class="s"><div class="hd"><h2>Essential Telugu films</h2><a href="https://abflicks.com/movies/">See all</a></div><div class="row" id="r-ess"></div></section>
+<section class="s"><div class="hd"><h2>Stars</h2><a href="https://abflicks.com/people/">See all</a></div><div class="row stars" id="r-star"></div></section>
+<section class="s"><div class="hd"><h2>Browse by year</h2></div><div class="years" id="yrs"></div></section>
+</main>
+<footer><a class="logo" href="#top">AB<b>Flicks</b></a><p>Telugu cinema news, box office and reviews.</p><div><a href="https://abflicks.com/news-wire/">News Wire</a><a href="https://abflicks.com/about/">About</a><a href="https://abflicks.com/editorial-standards/">Editorial standards</a><a href="https://abflicks.com/contact/">Contact</a><a href="https://abflicks.com/privacy-policy/">Privacy</a><a href="https://abflicks.com/terms-of-use/">Terms</a><a href="https://abflicks.com/cookie-policy/">Cookies</a><a href="https://abflicks.com/copyright-takedown/">Copyright and takedown</a><a href="https://abflicks.com/advertising-affiliate-disclosure/">Ad disclosure</a><a href="https://x.com/TFIBUZZZONE">X</a><a href="https://instagram.com/TFIBUZZZONE">Instagram</a></div><p>Homepage draft. Titles, scores and stories are a snapshot from 23 December 2026.</p></footer>
+<nav class="nav" aria-label="Quick navigation"><div class="pill"><a href="#top" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#dates"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Dates</a><button class="openlist"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>My List</button></div><button class="round opensearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></nav>
+<dialog id="dsearch" aria-label="Search"><div class="top"><input id="q" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="hits"></div></dialog>
+<dialog id="dlist" aria-label="My List"><div class="top"><h2>My List</h2><button class="ic close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="saved"></div></dialog>
+<script>
+{
+const S='https://abflicks.com',$=i=>document.getElementById(i),u=p=>p[0]=='/'?S+p:p;
+const hero=[
+ {id:'varanasi',t:'Varanasi',m:'2027 · S. S. Rajamouli · Mahesh Babu',l:'/varanasi/',y:'Bep_O4420yo',v:'Watch glimpse',c:[101,69,45],s:"font:400 clamp(58px,17vw,112px)/1 'Yatra One',serif;--f:linear-gradient(#fff3d6,#e2a24c)"},
+ {id:'kalki',t:'Kalki',n:'2898 AD',m:'2024 · Nag Ashwin · Prabhas',l:'/movies/kalki-2898-ad-2024/',y:'-rTzyZZGJ84',c:[74,72,64],s:"font:400 clamp(42px,12.5vw,84px)/1.1 Michroma,sans-serif;letter-spacing:.1em;margin-right:-.1em;--f:linear-gradient(#fff,#d9c79c)"},
+ {id:'pushpa',t:'Pushpa 2',n:'The Rule',m:'2024 · Sukumar · Allu Arjun',l:'/movies/pushpa-2-the-rule-2024/',y:'g3JUbgOHgdw',c:[72,24,38],s:"font:400 clamp(50px,14.5vw,96px)/1 Rye,serif;--f:linear-gradient(#ffb057,#f0521e)"},
+ {id:'baahubali',t:'Baahubali 2',n:'The Conclusion',m:'2017 · S. S. Rajamouli · Prabhas',l:'/movies/baahubali-2-the-conclusion-2017/',y:'qD-6d8Wo3do',c:[79,60,38],s:"font:800 clamp(40px,11.6vw,84px)/1.05 Cinzel,serif;--f:linear-gradient(#fff0bd,#c98a2e)"},
+ {id:'salaar',t:'SALAAR',n:'Part 1: Ceasefire',m:'2023 · Prashanth Neel · Prabhas',l:'/movies/salaar-part-1-ceasefire-2023/',y:'4GPvYMKtrtI',c:[52,54,60],s:"font:400 clamp(76px,22vw,150px)/1 Anton,sans-serif;letter-spacing:.02em;--f:linear-gradient(#fff,#8d939c)"}];
+const news=[
+ ['s1',"Vishnu Vishal Banks on Mamitha Baiju's Telugu Fans for Rendu Aakashalu",'/2026/12/23/vishnu-vishal-mamitha-baiju-rendu-aakashalu-telugu-release/','23 Dec'],
+ ['s2','Nargis Fakhri Hopes for More Telugu Films After Dada','/2026/12/23/nargis-fakhri-dada-balakrishna-more-telugu-films/','23 Dec'],
+ ['s9',"Kamal Haasan Joins Chiranjeevi's Megaverse for Christmas",'/2026/12/22/kamal-haasan-chiranjeevi-megaverse-episode-2-netflix-december-25/','22 Dec'],
+ ['s10','Reality Clears Censor With U/A','/2026/12/22/reality-censor-ua-certificate-kiran-abbavaram/','22 Dec'],
+ ['s7','No Aditya 369 Sequel Plans Yet','/2026/12/22/balakrishna-aditya-369-sequel-no-plans-dada-interview/','22 Dec']];
+const up=[['jan12','January 12 Vidudala','/movies/january-12-vidudala-2027/','12 Jan 2027',[2027,0,12]],['kaaka','Kaaka','/movies/kaaka-2027/','13 Jan 2027',[2027,0,13]],['king100','King100','/movies/king100-2026/','Date to be announced']];
+const ott=[['maha','Maha Sakthi (Mookuthi Amman 2)','/2026/12/03/maha-sakthi-mookuthi-amman-2-telugu-jiohotstar-december-4/','JioHotstar · 4 Dec'],['secret','Secret Soldier','/2026/12/04/secret-soldier-sun-nxt-telugu-tamil-streaming/','Sun NXT · 4 Dec'],['srimathi','Srimathi','https://www.zee5.com/movies/details/srimathi/0-0-1z51111478','ZEE5 · 4 Dec'],['summer','Summer Holidays','https://www.sonyliv.com/movies/summer-holidays-1590016875','SonyLIV · 4 Dec'],['ak47','AK 47','/movies/aadarsha-kutumbam-house-no-47-ak-47-2026/','Netflix · 27 Nov'],['garividi','Garividi Lakshmi','https://www.primevideo.com/detail/0HO94I0AOI0XWNSDT4ECJW33GP','Prime Video · 27 Nov'],['f418','418','/movies/418-2026/','Netflix · 20 Nov'],['crazy','Crazy Kalyanam','https://www.aha.video/','aha · 20 Nov'],['anumana','Anumana Pakshi','https://www.sunnxt.com/','Sun NXT · 20 Nov'],['mayookha','Mayookha','https://www.primevideo.com/detail/0GB988WYYVZ9CMS4ILRYQE31T9','Prime Video · 20 Nov'],['cult','#Cult','https://www.primevideo.com/detail/0M2G8658P8OKVE2JF5FG9PBEIP','Prime Video · 19 Nov']];
+const cin=[['idupu','Idupu Kayitham','/2026/12/04/priyadarshi-idupu-kayitham-theatres-producers-december-11/','Since 11 Dec'],['breaking','The Breaking News','/2026/12/11/the-breaking-news-hyderabad-showtimes-december-11/','Since 11 Dec'],['vrusha','Vrushakarma','/movies/vrushakarma-2026/','Since 4 Dec'],['alias','Alias Rukmini','/movies/alias-rukmini-2026/','Since 4 Dec'],['lls','Love Lo Seetha','/movies/love-lo-seetha-2026/','Since 4 Dec'],['seeth','Seethannapetagate','/movies/seethannapetagate-2026/','Since 4 Dec'],['hello','Hello Prema','/movies/hello-prema-2026/','Since 4 Dec'],['aakasamlo','Aakasamlo Oka Tara','/movies/aakasamlo-oka-tara-2026/','Since 20 Nov'],['ene','ENE Repeat','/movies/ene-repeat-2026/','Since 19 Nov'],['ramayana','Ramayana','/movies/ramayana-part-1-2026/','Since 5 Nov']];
+const crit=[['rrr','RRR','/movies/rrr-2022/','15 critics','3.42'],['aakasamlo','Aakasamlo Oka Tara','/movies/aakasamlo-oka-tara-2026/','34 critics','3.15'],['ene','ENE Repeat','/movies/ene-repeat-2026/','5 critics','2.79'],['thandel','Thandel','/movies/thandel-2025/','7 critics','2.79'],['ak47','AK 47','/movies/aadarsha-kutumbam-house-no-47-ak-47-2026/','6 critics','2.42'],['f418','418','/movies/418-2026/','6 critics','2.38']];
+const ess=[['mahanati-2018','Mahanati','/movies/mahanati-2018/','2018'],['rangasthalam-2018','Rangasthalam','/movies/rangasthalam-2018/','2018'],['sitaramam','Sita Ramam','/movies/sita-ramam-2022/','2022'],['jersey-2019','Jersey','/movies/jersey-2019/','2019'],['dasara-2023','Dasara','/movies/dasara-2023/','2023'],['hi-nanna-2023','Hi Nanna','/movies/hi-nanna-2023/','2023'],['devara-part-1-2024','Devara: Part 1','/movies/devara-part-1-2024/','2024'],['lucky-baskhar-2024','Lucky Baskhar','/movies/lucky-baskhar-2024/','2024'],['hanu-man-2024','Hanu-Man','/movies/hanu-man-2024/','2024'],['court-state-vs-a-nobody-2025','Court: State vs a Nobody','/movies/court-state-vs-a-nobody-2025/','2025'],['ala-vaikunthapurramuloo-2020','Ala Vaikunthapurramuloo','/movies/ala-vaikunthapurramuloo-2020/','2020']];
+const stars=[['p-prabhas','Prabhas','prabhas',8],['p-chaitanya','Naga Chaitanya','naga-chaitanya',6],['p-nani','Nani','nani',8],['p-shruti','Shruti Haasan','shruti-haasan',7]];
+
+const sv='<svg class="n" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="y" viewBox="0 0 24 24"><path d="m5 13 5 5 9-11"/></svg>';
+const save=(l,t)=>`<button class="ic save" data-l="${l}" aria-pressed="false" aria-label="Save ${t} to My List">${sv}</button>`;
+const im=(i,e='loading="lazy"')=>`<img src="img/${i}.webp" alt="" ${e}>`;
+
+$('arts').innerHTML=hero.map((h,i)=>`<div class="art">${im('hero-'+h.id,i?'':'fetchpriority="high"')}</div>`).join('');
+$('track').innerHTML=hero.map((h,i)=>`<div class="slide" role="group" aria-label="${i+1} of ${hero.length}: ${h.t}"><a href="${u(h.l)}"><${i?'h2':'h1'} class="tt"><span style="${h.s}">${h.t}</span>${h.n?`<small>${h.n}</small>`:''}</${i?'h2':'h1'}></a><p>${h.m}</p><div class="acts"><a class="go" href="https://www.youtube.com/watch?v=${h.y}"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>${h.v||'Watch trailer'}</a>${save(h.l,h.t)}</div></div>`).join('');
+$('dots').innerHTML=hero.map(h=>`<button aria-label="Show ${h.t}"><i></i></button>`).join('');
+const tr=$('track'),arts=[...$('arts').children],dots=[...$('dots').children],root=document.documentElement.style;let cur=-1,tick=0;
+const paint=()=>{tick=0;const x=Math.max(0,Math.min(hero.length-1,tr.scrollLeft/tr.clientWidth)),a=Math.floor(x),b=Math.min(a+1,hero.length-1),f=x-a;
+ arts.forEach((e,i)=>e.style.opacity=i==a?1:i==b?f:0);
+ const c=hero[a].c.map((v,i)=>v+(hero[b].c[i]-v)*f);root.setProperty('--tint',c.map(Math.round));root.setProperty('--deep',`rgb(${c.map(v=>Math.round(v*.42))})`);
+ const n=Math.round(x);if(n!=cur){cur=n;dots.forEach((d,i)=>d.setAttribute('aria-current',i==n))}};
+const to=i=>tr.scrollTo({left:((i+hero.length)%hero.length)*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+tr.addEventListener('scroll',()=>tick||(tick=requestAnimationFrame(paint)),{passive:true});addEventListener('resize',paint);paint();
+dots.forEach((d,i)=>d.onclick=()=>to(i));$('prev').onclick=()=>to(cur-1);$('next').onclick=()=>to(cur+1);
+tr.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();to(cur+1)}if(e.key=='ArrowLeft'){e.preventDefault();to(cur-1)}};
+
+$('newsbox').innerHTML=news.slice(0,1).map(n=>`<a class="lead" href="${u(n[2])}"><span class="p">${im(n[0],'')}</span><h3>${n[1]}</h3><time>${n[3]}</time></a>`)+'<div class="list">'+news.slice(1).map(n=>`<a href="${u(n[2])}"><span class="p">${im(n[0])}</span><span><h3>${n[1]}</h3><time>${n[3]}</time></span></a>`).join('')+'</div>';
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=d=>{const n=Math.round((new Date(...d)-t0)/864e5);return n>0?`<span class="days">${n}<em>${n==1?'day':'days'} to go</em></span>`:'<span class="days"><em>Out now</em></span>'};
+$('r-up').innerHTML=up.map(c=>`<a class="big" href="${u(c[2])}">${im(c[0])}<span class="cd"><span><b>${c[1]}</b><small>${c[3]}</small></span>${c[4]?left(c[4]):''}</span></a>`).join('');
+const card=c=>`<a class="card" href="${u(c[2])}"><span class="pic">${im(c[0])}</span><b>${c[1]}</b><small>${c[3]}</small></a>`;
+$('r-ott').innerHTML=ott.map(card).join('');$('r-cin').innerHTML=cin.map(card).join('');$('r-crit').innerHTML=crit.map(c=>`<a class="crit" href="${u(c[2])}"><span class="pic">${im(c[0])}</span><span><span class="score">${c[4]}<em>/ 5</em></span><i style="--w:${c[4]*20}%"></i><b>${c[1]}</b><small>${c[3]}</small></span></a>`).join('');$('r-ess').innerHTML=ess.map(card).join('');
+$('r-star').innerHTML=stars.map(s=>`<a href="${S}/film-actor/${s[2]}/"><span class="f">${s[0]?im(s[0]):s[1].split(' ').map(w=>w[0]).slice(0,2).join('')}</span><b>${s[1]}</b><small>${s[3]} films</small></a>`).join('');
+$('yrs').innerHTML=Array.from({length:13},(_,i)=>2027-i).map(y=>`<a href="${S}/film-year/${y}/">${y}</a>`).join('');
+
+const poster={varanasi:'hero-varanasi',kalki:'kalki1',pushpa:'pushpa2',baahubali:'baahu2',salaar:'salaar1'},all=new Map();
+hero.forEach(h=>all.set(h.l,[poster[h.id],h.t,h.l,h.m]));[...up,...ott,...cin,...ess,...crit].forEach(c=>all.has(c[2])||all.set(c[2],c));
+let mine=[];try{mine=JSON.parse(localStorage.getItem('abf-list')||'[]').filter(l=>all.has(l))}catch{}
+const hit=c=>`<div class="hit"><a class="pic" href="${u(c[2])}" tabindex="-1" aria-hidden="true">${im(c[0])}</a><a href="${u(c[2])}"><b>${c[1]}</b><small>${c[3]}</small></a>${save(c[2],c[1])}</div>`;
+const sync=()=>document.querySelectorAll('.save').forEach(b=>b.setAttribute('aria-pressed',mine.includes(b.dataset.l)));
+const find=()=>{const q=$('q').value.trim().toLowerCase(),r=[...all.values()].filter(c=>(c[1]+' '+c[3]).toLowerCase().includes(q));$('hits').innerHTML=(q?r:r.slice(0,8)).map(hit).join('')||'<p class="none">No film on this page matches.</p>';if(q){const a=document.createElement('a');a.className='go';a.style.marginTop='16px';a.href=S+'/?s='+encodeURIComponent(q);a.textContent='Search all of ABFlicks';$('hits').append(a)}sync()};
+const list=()=>{$('saved').innerHTML=mine.map(l=>hit(all.get(l))).join('')||'<p class="none">Nothing saved yet. Tap + on a film to keep it here.</p>';sync()};
+document.addEventListener('click',e=>{const b=e.target.closest('.save');if(b){const l=b.dataset.l;mine=mine.includes(l)?mine.filter(x=>x!=l):[l,...mine];try{localStorage.setItem('abf-list',JSON.stringify(mine))}catch{}sync();return}
+ if(e.target.closest('.opensearch')){find();$('dsearch').showModal();$('q').focus()}
+ if(e.target.closest('.openlist')){list();$('dlist').showModal()}
+ const d=e.target.closest('dialog');if(d&&(e.target==d||e.target.closest('.close')))d.close()});
+$('q').oninput=find;sync();
+// Load every poster, top to bottom, as soon as the first screen is ready.
+const rest=()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');
+document.readyState=='complete'?rest():addEventListener('load',rest);
+const hd=document.querySelector('header'),tabs=document.querySelectorAll('.pill a'),dates=$('dates');let last=scrollY;
+const top=()=>{const y=Math.max(0,scrollY),r=dates.getBoundingClientRect(),m=innerHeight*.45,on=r.top<m&&r.bottom>m;
+ hd.classList.toggle('on',y>60);if(Math.abs(y-last)>6){hd.classList.toggle('off',y>last&&y>120);last=y}
+ tabs.forEach((t,i)=>(i==1)==on?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'))};
+addEventListener('scroll',top,{passive:true});top();
+}
+</script></body></html>
