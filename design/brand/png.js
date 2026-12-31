@@ -1,0 +1,2 @@
+// Full-size 1024 px icons. Run: node design/brand/png.js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1024,height:1024}});for(const k of ['horizon','spot','ribbon'])for(const t of ['dark','light']){await p.setContent('<style>body{margin:0}svg{display:block}</style>'+fs.readFileSync(`${__dirname}/${k}-icon-${t}.svg`,'utf8'));await p.screenshot({path:`${__dirname}/${k}-icon-${t}-1024.png`})}await b.close()})()
