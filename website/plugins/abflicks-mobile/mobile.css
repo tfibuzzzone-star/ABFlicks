@@ -1,0 +1,18 @@
+#abf-nav{display:none}
+html body .publication-footer .wp-block-site-title a::before{content:"AB"!important}
+html body .publication-footer .wp-block-site-title a::after{content:"FLICKS"!important;color:#ff534f!important}
+html body :is(.tfbz-desktop-brand,.tfbz-brand,.dr-brand,#tfbz-premium-nav .brand) .abf-red{color:#ff534f!important}
+@media(max-width:900px),(display-mode:standalone) and (pointer:coarse){
+body{--abf-bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:var(--abf-bottom)!important}
+html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#abf-nav{position:fixed;bottom:0;left:0;right:0;z-index:9990;display:flex;align-items:stretch;background:rgba(12,13,18,.97);border-top:1px solid #ffffff20;padding:3px env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);margin:0;box-sizing:border-box;max-width:none;color:#c4c5cb}
+#abf-nav a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:58px;color:inherit;text-decoration:none;font:600 11px/1.2 system-ui;letter-spacing:0;text-transform:none}
+#abf-nav a[aria-current],#abf-nav a:active{color:#ff615d}
+#abf-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+body:has(dialog[open],input:focus,textarea:focus) #abf-nav{display:none}
+html body #dh-top#dh-top#dh-top{bottom:calc(var(--abf-bottom) + 14px)!important}
+}
+@media(max-width:900px),(display-mode:standalone){
+body:not(:has(#tfbz-premium-nav)){padding-top:env(safe-area-inset-top,0px)!important}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#090a0e;pointer-events:none;z-index:99999}
+}
