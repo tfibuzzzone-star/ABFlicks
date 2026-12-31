@@ -1,0 +1,48 @@
+# Builds the iPhone app on a Mac and takes pictures of its screens.
+# Online Macs can cost money, so this never starts by itself: open Actions > iPhone app > Run workflow. It stops after 15 minutes.
+name: iPhone app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-app
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: |
+          xcodebuild -version
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen
+          xcodegen
+          mkdir -p out /tmp/shots
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; a=[x for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]; print(a[-1]['udid']); print(a[-1]['name'], file=sys.stderr)")
+          echo "PHONE=$ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$ID"
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project ABFlicks.xcodeproj -scheme Screens -destination "id=$PHONE" -derivedDataPath dd -IDEBuildOperationContinueBuildingAfterErrors=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > out/build.log 2>&1 && echo BUILD OK || { grep -E "error:" out/build.log | sort -u | head -80; tail -5 out/build.log; exit 1; }
+          grep -E "warning:" out/build.log | grep "/ios/" | sort -u | head -40 || true
+      - name: Open every screen
+        run: |
+          set -o pipefail
+          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcodebuild test-without-building -project ABFlicks.xcodeproj -scheme Screens -destination "id=$PHONE" -derivedDataPath dd > out/screens.log 2>&1 && echo SCREENS OK || { grep -E "error:|failed|Crash" out/screens.log | sort -u | head -40; FAIL=1; }
+          cp /tmp/shots/*.png out/ || true
+          cp ~/Library/Logs/DiagnosticReports/ABFlicks* out/ 2>/dev/null || true
+          ls -l out
+          exit ${FAIL:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-app
+          path: ios/out
+          retention-days: 14

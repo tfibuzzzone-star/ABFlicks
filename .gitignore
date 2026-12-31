@@ -1,0 +1,18 @@
+# Local test site, private preview key, screenshots
+.local/
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.jar
+# Build output and installed packages
+dist/
+*.zip
+node_modules/
+vendor/
+# The site's own plugins ship these folders ready made, so keep them
+!website/**/vendor/
+!website/**/dist/
+__pycache__/
+*.log
